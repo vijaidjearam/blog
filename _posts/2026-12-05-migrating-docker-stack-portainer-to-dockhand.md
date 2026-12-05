@@ -1,6 +1,6 @@
 ---
 date: 2026-12-05 11:02:00
-title: Migrating Docker Stacks from Portainer to Dockhand: Complete Zero-Downtime Guide
+title: Migrating Docker Stacks from Portainer to Dockhand - Complete Zero-Downtime Guide
 category: dockhand
 tags: portainer dockhand
 ---
