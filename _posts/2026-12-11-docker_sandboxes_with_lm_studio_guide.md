@@ -32,7 +32,7 @@ This guide covers every command needed to configure `sbx`, register LM Studio as
 
 Open **Windows Command Prompt (`cmd.exe`)** and enable experimental model selection features in `sbx`:
 
-```cmd
+```batch
 sbx settings set platform.allowExperimentalFeatures true
 sbx settings set feature.model true
 ```
@@ -46,7 +46,7 @@ sbx settings set feature.model true
 ### Using Windows Command Prompt (`cmd.exe`)
 Because `cmd.exe` does not treat single quotes (`'...'`) as string delimiters, wrap the JSON in double quotes and escape the inner quotes with backslashes (`\"`):
 
-```cmd
+```batch
 sbx settings set model.providers "{\"lmstudio\": {\"url\": \"http://localhost:1234/v1\", \"wire\": \"openai\", \"name\": \"LM Studio\"}}"
 ```
 
@@ -59,7 +59,7 @@ sbx settings set model.providers '{"lmstudio": {"url": "http://localhost:1234/v1
 
 Verify that the provider saved properly:
 
-```cmd
+```batch
 sbx settings get model.providers
 ```
 
@@ -69,14 +69,14 @@ sbx settings get model.providers
 
 If the `sbx` background daemon was already running before you updated `model.providers`, `llmman` will hold onto its old configuration. Restart the daemon so it picks up `lmstudio`:
 
-```cmd
+```batch
 sbx daemon restart
 ```
 
 ### Verify `llmman` Recognizes `lmstudio`
 On Windows, `llmman providers` attempts to pipe output through the Unix `less` pager. Set `PAGER=more` in your session first so it prints cleanly in `cmd.exe`:
 
-```cmd
+```batch
 set PAGER=more
 llmman providers
 ```
@@ -90,12 +90,12 @@ You should now see `lmstudio` listed alongside `llmman` and `ollama`.
 Navigate to your project directory and launch your preferred coding agent using `--provider lmstudio` and `--model <your-lmstudio-model-id>`.
 
 ### Option A: Launch OpenCode
-```cmd
+```batch
 sbx run --provider lmstudio --model prism-ml/bonsai-27b opencode
 ```
 
 ### Option B: Launch Claude Code
-```cmd
+```batch
 sbx run --provider lmstudio --model prism-ml/bonsai-27b claude
 ```
 
