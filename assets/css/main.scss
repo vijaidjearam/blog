@@ -45,3 +45,48 @@
   width: 100%;
   padding-right: 0;
 }
+/* ===== Fix horizontal shift when TOC highlights a section ===== */
+
+/* Padding must be included in the width, not added on top of it */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Never allow the page itself to scroll sideways */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Allow flex/float children to shrink below their content width */
+#main,
+.page,
+.page__inner-wrap,
+.page__content {
+  min-width: 0;
+}
+
+/* Long code blocks scroll inside their own box instead of widening the page */
+.page__content pre,
+.page__content .highlight,
+.page__content div.highlighter-rouge {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Long inline code, URLs and table cells wrap instead of overflowing */
+.page__content code,
+.page__content a,
+.page__content td {
+  overflow-wrap: anywhere;
+}
+
+/* Tables scroll inside their own box if they are too wide */
+.page__content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
